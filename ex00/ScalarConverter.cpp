@@ -16,9 +16,7 @@ static bool isValidLiteral(const std::string &literal)
         return false;
     }
 
-    if (literal.size() == 1
-        && std::isprint(static_cast<unsigned char>(literal[0]))
-        && !std::isdigit(static_cast<unsigned char>(literal[0])))
+    if (literal.size() == 1 && std::isprint(static_cast<unsigned char>(literal[0])) && !std::isdigit(static_cast<unsigned char>(literal[0])))
         return true;
 
     int dotCount = 0;
@@ -70,7 +68,7 @@ static bool isValidLiteral(const std::string &literal)
 static void printFloating(double value, int precision, bool isFloat)
 {
     // Format the value with the requested number of significant digits.
-    std::ostringstream stream;
+    std::ostringstream  stream;
     stream << std::setprecision(precision) << value;
 
     // Add ".0" if the formatted value has no decimal point.
@@ -150,8 +148,7 @@ static void doubleHandler(const std::string &literal)
     double d = std::strtod(literal.c_str(), &end);
 
     // Reject failed, incomplete, or out-of-range conversions.
-    if (end == literal.c_str() || *end != '\0'
-    || (errno == ERANGE && (d == 0.0 || d >= std::numeric_limits<double>::max() || d <= -std::numeric_limits<double>::max())))
+    if (end == literal.c_str() || *end != '\0' || (errno == ERANGE && (d == 0.0 || d >= std::numeric_limits<double>::max() || d <= -std::numeric_limits<double>::max())))
     {
         std::cout << "Error: invalid or out-of-range double" << std::endl;
         return;
@@ -174,20 +171,17 @@ static void doubleHandler(const std::string &literal)
     }
 
     // Check the int range before casting.
-    if (whole < std::numeric_limits<int>::min()
-        || whole > std::numeric_limits<int>::max())
+    if (whole < std::numeric_limits<int>::min() || whole > std::numeric_limits<int>::max())
         std::cout << "int: impossible" << std::endl;
     else
         std::cout << "int: " << static_cast<int>(whole) << std::endl;
 
     // Check the float range before casting and printing.
     std::cout << "float: ";
-    if (d < -std::numeric_limits<float>::max()
-        || d > std::numeric_limits<float>::max())
+    if (d < -std::numeric_limits<float>::max() || d > std::numeric_limits<float>::max())
         std::cout << "impossible" << std::endl;
     else
-        printFloating(static_cast<float>(d),
-                      std::numeric_limits<float>::digits10, true);
+        printFloating(static_cast<float>(d), std::numeric_limits<float>::digits10, true);
 
     // Print the original double value.
     std::cout << "double: ";
@@ -197,9 +191,9 @@ static void doubleHandler(const std::string &literal)
 static void floatHandler(const std::string &literal)
 {
     // Remove the 'f' suffix and parse the value directly as a float.
-    std::string number = literal.substr(0, literal.size() - 1);
-    std::istringstream input(number);
-    float value;
+    std::string         number = literal.substr(0, literal.size() - 1);
+    std::istringstream  input(number);
+    float               value;
 
     input >> std::noskipws >> value;
     if (!input || input.peek() != std::char_traits<char>::eof())
@@ -241,9 +235,9 @@ static void floatHandler(const std::string &literal)
 static void intHandler(const std::string &literal)
 {
     // Parse the entire string as a decimal integer.
-    char *end;
+    char    *end;
     errno = 0;
-    long parsed = std::strtol(literal.c_str(), &end, 10);
+    long    parsed = std::strtol(literal.c_str(), &end, 10);
 
     // Check parsing errors and the int range before casting.
     if (end == literal.c_str() || *end != '\0' || errno == ERANGE || parsed < std::numeric_limits<int>::min() || parsed > std::numeric_limits<int>::max())
@@ -267,10 +261,8 @@ static void intHandler(const std::string &literal)
     }
 
     std::cout << "int: " << value << std::endl;
-
     std::cout << "float: ";
     printFloating(static_cast<float>(value), std::numeric_limits<float>::digits10, true);
-
     std::cout << "double: ";
     printFloating(static_cast<double>(value), std::numeric_limits<double>::digits10, false);
 }
