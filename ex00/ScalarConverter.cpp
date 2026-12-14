@@ -1,12 +1,12 @@
 #include "ScalarConverter.hpp"
-#include <cctype>
-#include <iostream>
-#include <cerrno>
-#include <cmath>
-#include <cstdlib>
-#include <iomanip>
-#include <limits>
-#include <sstream>
+#include <cctype>             // isprint, isdigit and isalpha in validation and char output
+#include <iostream>           // std::cout and std::endl for output
+#include <cerrno>             // errno and ERANGE in numeric conversion checks
+#include <cmath>              // std::modf in floating-point handlers
+#include <cstdlib>            // std::strtod and std::strtol in numeric handlers
+#include <iomanip>            // std::setprecision in printFloating
+#include <limits>             // std::numeric_limits for bounds and special values
+#include <sstream>            // string streams for float parsing and formatting
 
 static bool isValidLiteral(const std::string &literal)
 {
