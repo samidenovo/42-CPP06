@@ -16,6 +16,11 @@ static bool isValidLiteral(const std::string &literal)
         return false;
     }
 
+    // static_cast performs an explicit conversion between numeric types.
+    // Here unsigned char makes the value safe for the cctype functions, which
+    // require EOF or a value representable as unsigned char. Elsewhere we use
+    // static_cast for scalar conversions, checking the destination range first
+    // when an out-of-range conversion would be unsafe.
     if (literal.size() == 1 && std::isprint(static_cast<unsigned char>(literal[0])) && !std::isdigit(static_cast<unsigned char>(literal[0])))
         return true;
 

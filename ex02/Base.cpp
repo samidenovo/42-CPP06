@@ -29,6 +29,9 @@ Base* generate(void)
 
 void identify(Base *p)
 {
+    // dynamic_cast checks the actual object type at runtime. Base is
+    // polymorphic because it has a virtual destructor. A failed pointer cast
+    // returns NULL, so each condition checks whether the object is that type.
     if (dynamic_cast<A*>(p))
         std::cout << "A" << std::endl;
     else if (dynamic_cast<B*>(p))
@@ -45,6 +48,8 @@ void identify(Base &p)
 
     try
     {
+        // Unlike a pointer cast, a failed reference cast throws an exception.
+        // The void cast discards the result; only the success of the check matters.
         (void)dynamic_cast<A&>(p);
         matched = true;
     }
